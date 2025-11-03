@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YOUR_NAME — Portfolio</title>
+  <style>
+    /* --- Simple responsive styles --- */
+    :root{--accent:#2b6df6;--muted:#666;font-family:Arial,Helvetica,sans-serif}
+    body{margin:0;background:#f5f7fb;color:#111;line-height:1.4}
+    .wrap{max-width:900px;margin:18px auto;padding:16px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    header .brand{font-weight:700;color:var(--accent)}
+    nav a{margin-left:10px;text-decoration:none;color:var(--muted)}
+    .hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .hero img{width:140px;height:140px;object-fit:cover;border-radius:8px;background:#e9eefc}
+    h1{margin:0;font-size:1.6rem}
+    section{background:#fff;padding:14px;border-radius:8px;margin-top:14px;box-shadow:0 6px 18px rgba(224, 99, 99, 0.03)}
+    .skills .bar{background:#eef3ff;height:10px;border-radius:8px;overflow:hidden;margin-top:6px}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#15204d)}
+    .projects{display:grid;gap:10px;margin-top:8px}
+    .project{padding:8px;border:1px solid #f0f2f8;border-radius:8px}
+    form label{display:block;margin-top:8px;font-size:0.95rem}
+    input,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #e6e9f0;border-radius:6px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;margin-top:8px}
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:0.9rem}
+    @media(max-width:600px){.hero{flex-direction:column}.hero img{width:120px;height:120px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">YOUR_NAME</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Home / About -->
+    <section id="home" class="hero">
+      <div>
+        <h1>Hello — I'm <strong>Mitali Borse</strong></h1>
+        <p style="color:var(--muted);margin:6px 0 0">Short bio: I build simple responsive websites. Student — Enrollment: <strong>202403103510487</strong>.</p>
+        <p style="margin-top:8px">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn" href="resume.pdf" download style="background:#fff;color:var(--accent);border:1px solid #e6e9f0">Download resume</a>
+        </p>
+      </div>
+      <img src="profile-placeholder.png" alt="profile" />
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <p style="color:var(--muted)">Technical & soft skills (example).</p>
+      <div>
+        <div style="font-weight:600">HTML & CSS</div>
+        <div class="bar"><i style="width:90%"></i></div>
+        <div style="font-weight:600;margin-top:8px">JavaScript</div>
+        <div class="bar"><i style="width:70%"></i></div>
+        <div style="font-weight:600;margin-top:8px">Communication</div>
+        <div class="bar"><i style="width:85%"></i></div>
+      </div>
+    </section>
+
+    <!-- Projects (2 sample) -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project">
+          <strong>Medical Store Website</strong>
+          <p style="color:var(--muted);margin:6px 0">A responsive website for a medical shop with product display and contact form.GitHub: <a href="https://github.com/Mitalidborse" target="_blank">github.com/Mitalidborse</a> </p>
+        </div>
+        <div class="project">
+          <strong>Portfolio Template</strong>
+          <p style="color:var(--muted);margin:6px 0">This portfolio (HTML/CSS/JS) deployed on GitHub Pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="row">
+        <div style="flex:1;min-width:220px">
+          <p style="color:var(--muted)">Email: <a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a></p>
+          <p style="color:var(--muted)">GitHub: <em>replace with your github link</em></p>
+        </div>
+
+        <form style="flex:1;min-width:220px" onsubmit="submitForm(event)">
+          <label>Name<input type="text" id="name" required /></label>
+          <label>Email<input type="email" id="email" required /></label>
+          <label>Message<textarea id="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">Send (demo)</button>
+        </form>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:8px">Note: the form is a demo; to receive messages use Formspree or replace with mailto.</p>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Mitali Borse — Enrollment: <strong>202403103510487</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    // small scripts: year and form demo
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function submitForm(e) {
+      e.preventDefault();
+      // simple demo behavior — replace with Formspree in production
+      alert('Thanks! This is a demo form. To receive messages set up Formspree or an email
